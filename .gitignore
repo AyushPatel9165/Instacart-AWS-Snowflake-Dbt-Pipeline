@@ -239,3 +239,6 @@ profiles.yml
 # Data & Secrets - NEVER push to GitHub
 data/
 .env
+
+.vscode/
+desktop.ini
