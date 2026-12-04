@@ -235,3 +235,7 @@ profiles.yml
 
 # Explicit bytecode extension
 *.pyc
+
+# Data & Secrets - NEVER push to GitHub
+data/
+.env
