@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: silver_orders
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+  - name: silver_order_products
+    columns:
+      - name: order_id
+        tests: [not_null]
+  - name: silver_products
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
