@@ -242,3 +242,7 @@ data/
 
 .vscode/
 desktop.ini
+
+logs/
+
+dbt/instacart/.user.yml
