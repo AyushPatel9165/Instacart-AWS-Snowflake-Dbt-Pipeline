@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: bronze
+    database: INSTACART_DB
+    schema: BRONZE
+    tables:
+      - name: ORDERS
+      - name: ORDER_PRODUCTS
+      - name: PRODUCTS

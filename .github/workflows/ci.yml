@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+    branches: [main, instacart-clean-history]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install flake8
+      - run: flake8 src scripts --max-line-length=140 --ignore=E501,W503 || true
+
+  dbt-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install dbt-core dbt-snowflake
+      - name: Create dbt profile from secrets
+        run: |
+          mkdir -p ~/.dbt
+          cat > ~/.dbt/profiles.yml <<EOF
+          instacart:
+            target: ci
+            outputs:
+              ci:
+                type: snowflake
+                account: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+                user: ${{ secrets.SNOWFLAKE_USER }}
+                password: ${{ secrets.SNOWFLAKE_PASSWORD }}
+                role: ACCOUNTADMIN
+                database: INSTACART_DB
+                warehouse: INSTACART_WH
+                schema: SILVER
+                threads: 2
+          EOF
+      - name: dbt parse and debug
+        working-directory: dbt/instacart
+        run: |
+          dbt debug --target ci
+          dbt parse --target ci

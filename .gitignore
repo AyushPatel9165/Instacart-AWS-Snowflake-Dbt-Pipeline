@@ -235,3 +235,14 @@ profiles.yml
 
 # Explicit bytecode extension
 *.pyc
+
+# Data & Secrets - NEVER push to GitHub
+data/
+.env
+
+.vscode/
+desktop.ini
+
+logs/
+
+dbt/instacart/.user.yml
